@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # ------------------------------------------------------------------
+  # POSTGRESQL DATABASE SERVICE
+  # ------------------------------------------------------------------
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: jobtracker_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: jobtracker_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jobtracker_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ------------------------------------------------------------------
+  # SPRING BOOT BACKEND APPLICATION SERVICE
+  # ------------------------------------------------------------------
+  job-tracker-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jobtracker_app
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_URL=jdbc:postgresql://postgres-db:5432/jobtracker_db
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgrespassword
+      - APP_JWT_SECRET=9a2f8c4e6b1d3a5f7e9c2b4a6d8f1e3c5a7b9d2e4f6a8c1e3b5d7f9a2c4e6b1d
+      - APP_UPLOAD_DIR=/app/uploads/resumes
+    volumes:
+      - resume_uploads:/app/uploads/resumes
+
+volumes:
+  postgres_data:
+  resume_uploads:
