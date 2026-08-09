@@ -13,6 +13,110 @@ This repository is crafted in a **beginner student-friendly style** with explici
 
 ---
 
+## 🏗️ Architecture Overview
+
+```mermaid
+graph TD
+    Client[Client / Postman / Swagger / Frontend] --> REST[REST Controllers]
+    REST --> AuthCtrl[Auth Controller]
+    REST --> AppCtrl[Job Application Controller]
+    REST --> DashCtrl[Dashboard Controller]
+    REST --> RemindCtrl[Reminder Controller]
+    
+    AuthCtrl --> Sec[Spring Security + JWT]
+    AppCtrl --> AppService[Job Application Service]
+    DashCtrl --> DashService[Dashboard Service]
+    RemindCtrl --> MailService[Email Reminder Service]
+    
+    AppService --> FileService[File Storage Service]
+    AppService --> Repo[JPA Repositories]
+    DashService --> Repo
+    Sec --> UserRepo[User Repository]
+    
+    Repo --> DB[(PostgreSQL / H2 Database)]
+    FileService --> Storage[(Local File Storage ./uploads)]
+    MailService --> SMTP[SMTP Server / Spring Mail]
+```
+
+---
+
+## 📂 Project Layout
+
+```text
+f:\Job & Internship Application Tracker
+├── .mvn/                              # Maven Wrapper
+├── uploads/                           # Resume file uploads storage
+├── src/
+│   ├── main/
+│   │   ├── java/com/tracker/job/
+│   │   │   ├── JobTrackerApplication.java
+│   │   │   ├── config/                # Security, Swagger, Mail, Web Config
+│   │   │   │   ├── SecurityConfig.java
+│   │   │   │   ├── OpenApiConfig.java
+│   │   │   │   └── DataInitializer.java
+│   │   │   ├── controller/            # REST API Controllers
+│   │   │   │   ├── AuthController.java
+│   │   │   │   ├── JobApplicationController.java
+│   │   │   │   ├── DashboardController.java
+│   │   │   │   └── ReminderController.java
+│   │   │   ├── dto/                   # Request & Response DTOs
+│   │   │   │   ├── request/
+│   │   │   │   │   ├── RegisterRequest.java
+│   │   │   │   │   ├── LoginRequest.java
+│   │   │   │   │   ├── JobApplicationRequest.java
+│   │   │   │   │   └── StatusUpdateRequest.java
+│   │   │   │   └── response/
+│   │   │   │       ├── AuthResponse.java
+│   │   │   │       ├── UserDto.java
+│   │   │   │       ├── JobApplicationResponse.java
+│   │   │   │       ├── DashboardStatsResponse.java
+│   │   │   │       ├── ApiResponse.java
+│   │   │   │       └── PagedResponse.java
+│   │   │   ├── exception/             # Custom Exceptions & Global Handler
+│   │   │   │   ├── ResourceNotFoundException.java
+│   │   │   │   ├── BadRequestException.java
+│   │   │   │   ├── FileStorageException.java
+│   │   │   │   ├── UnauthorizedAccessException.java
+│   │   │   │   ├── ErrorDetails.java
+│   │   │   │   └── GlobalExceptionHandler.java
+│   │   │   ├── model/                 # JPA Entities & Enums
+│   │   │   │   ├── User.java
+│   │   │   │   ├── Role.java
+│   │   │   │   ├── JobApplication.java
+│   │   │   │   ├── ApplicationStatus.java
+│   │   │   │   └── JobType.java
+│   │   │   ├── repository/            # Spring Data Repositories
+│   │   │   │   ├── UserRepository.java
+│   │   │   │   └── JobApplicationRepository.java
+│   │   │   ├── security/              # JWT & Spring Security Utilities
+│   │   │   │   ├── JwtTokenProvider.java
+│   │   │   │   ├── JwtAuthenticationFilter.java
+│   │   │   │   ├── JwtAuthenticationEntryPoint.java
+│   │   │   │   └── CustomUserDetailsService.java
+│   │   │   └── service/               # Service Layer & Implementations
+│   │   │       ├── AuthService.java
+│   │   │       ├── JobApplicationService.java
+│   │   │       ├── DashboardService.java
+│   │   │       ├── EmailReminderService.java
+│   │   │       ├── FileStorageService.java
+│   │   │       └── impl/
+│   │   │           ├── AuthServiceImpl.java
+│   │   │           ├── JobApplicationServiceImpl.java
+│   │   │           ├── DashboardServiceImpl.java
+│   │   │           ├── EmailReminderServiceImpl.java
+│   │   │           └── FileStorageServiceImpl.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── application-dev.properties
+│   └── test/                          # Unit & Integration Tests
+├── Dockerfile                         # Multi-stage Docker build
+├── docker-compose.yml                 # App + PostgreSQL orchestration
+├── pom.xml                            # Dependencies & plugins
+└── Job_Tracker_Postman_Collection.json # Importable Postman collection
+```
+
+---
+
 ## 🎯 Key Features
 
 - **User Authentication & Authorization**:
@@ -53,31 +157,6 @@ This repository is crafted in a **beginner student-friendly style** with explici
   - **H2 Web Console** (`/h2-console`).
   - Multi-stage **Dockerfile** and **docker-compose.yml**.
   - Ready-to-import **Postman Collection** (`Job_Tracker_Postman_Collection.json`).
-
----
-
-## 📂 Project Architecture
-
-```text
-f:\Job & Internship Application Tracker
-├── src/main/java/com/tracker/job/
-│   ├── JobTrackerApplication.java  # Main Application Entry Point (@EnableScheduling)
-│   ├── config/                # SecurityConfig, OpenApiConfig, DataInitializer
-│   ├── controller/            # Auth, JobApplication, Dashboard, Reminder Controllers
-│   ├── dto/                   # Request & Response DTOs
-│   ├── exception/             # Custom Exceptions & GlobalExceptionHandler
-│   ├── model/                 # User, JobApplication, Enums (Status, Role, JobType)
-│   ├── repository/            # UserRepository, JobApplicationRepository
-│   ├── security/              # JwtTokenProvider, JwtAuthenticationFilter, CustomUserDetailsService
-│   └── service/               # AuthService, JobApplicationService, DashboardService, EmailReminderService, FileStorageService
-├── src/main/resources/
-│   ├── application.properties    # PostgreSQL Profile Config
-│   └── application-dev.properties# H2 In-Memory DB Profile Config
-├── Dockerfile                         # Multi-stage Docker build
-├── docker-compose.yml                 # Application + PostgreSQL container orchestration
-├── Job_Tracker_Postman_Collection.json # Postman Collection API export
-└── pom.xml                            # Maven dependencies configuration
-```
 
 ---
 
