@@ -1,0 +1,17 @@
+services:
+  # ------------------------------------------------------------------
+  # Render Web Service (Spring Boot Backend Docker)
+  # ------------------------------------------------------------------
+  - type: web
+    name: job-tracker-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    region: singapore
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: dev
+      - key: APP_JWT_SECRET
+        value: 9a2f8c4e6b1d3a5f7e9c2b4a6d8f1e3c5a7b9d2e4f6a8c1e3b5d7f9a2c4e6b1d
+      - key: APP_SEED_DATA_ENABLED
+        value: "true"

@@ -188,6 +188,24 @@ docker-compose up --build
 
 ---
 
+## 🌐 Free Deployment on Render.com
+
+Iss project ko **Render.com** par 100% Free deploy karne ke liye simple steps:
+
+1. **[Render.com](https://render.com)** par account banayein aur **New +** > **Web Service** select karein.
+2. Apne GitHub repository `krishna3163/Job-And-Internship-Application-Tracker` ko connect karein.
+3. Configuration settings set karein:
+   - **Name**: `job-tracker-backend`
+   - **Language / Environment**: `Docker`
+   - **Region**: `Singapore` (or nearest)
+   - **Instance Type**: `Free`
+4. **Environment Variables** add karein:
+   - `SPRING_PROFILES_ACTIVE`: `dev` (H2 Database ke liye instant deployment without external DB)
+   - `APP_JWT_SECRET`: `9a2f8c4e6b1d3a5f7e9c2b4a6d8f1e3c5a7b9d2e4f6a8c1e3b5d7f9a2c4e6b1d`
+5. **Create Web Service** par click karein. Render automatically Dockerfile se build karke application ko live URL (`https://job-tracker-backend.onrender.com`) par start kar dega! 🎉
+
+---
+
 ## 🔑 Default Credentials (Seed Data)
 
 On application startup, demo user and 5 sample applications (Google, Microsoft, Amazon, Flipkart, Adobe) are automatically created:
