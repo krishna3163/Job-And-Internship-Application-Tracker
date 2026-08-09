@@ -219,6 +219,41 @@ On application startup, demo user and 5 sample applications (Google, Microsoft, 
 
 ---
 
+## 🧪 Beginner Guide: How to Use Swagger UI & Test APIs (Kaam Kar Raha Hai Ki Nahi)
+
+Agar aap beginner hain aur check karna chahte hain ki APIs live kaam kar rahi hain ya nahi, to **Swagger UI** sabse simple interactive testing tool hai!
+
+### 📌 Step-by-Step Testing Guide:
+
+#### 1. Swagger UI Interface Open Karein
+Browser me live URL ya local link kholein:
+- **Live Render URL**: [https://job-and-internship-application-tracker.onrender.com/swagger-ui.html](https://job-and-internship-application-tracker.onrender.com/swagger-ui.html)
+- **Local URL**: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+
+#### 2. User Login API Test Karein & JWT Token Praapt Karein
+1. Section `1. Authentication` me **`POST /api/v1/auth/login`** par click karein.
+2. Top-right side me **Try it out** button dabayein.
+3. Request body me sample student credentials pass karein:
+   ```json
+   {
+     "usernameOrEmail": "user@example.com",
+     "password": "password123"
+   }
+   ```
+4. **Execute** button par click karein.
+5. Response me `200 OK` milega aur JSON data me `accessToken` (long JWT string) dikhega. Us token string ko **Copy** kar lein.
+
+#### 3. Swagger UI me Bearer Token Authorize Karein
+1. Swagger page ke bilkul top-right me 🟢 **Authorize 🔓** button par click karein.
+2. Value box me copied `accessToken` string paste karein.
+3. **Authorize** click karke **Close** dabayein. (Ab sabhi protected endpoints aapke token se automatically verify ho jayenge!)
+
+#### 4. Dashboard Stats & Job Applications Test Karein
+- **Dashboard Metrics Check**: Section `3. Dashboard Analytics` -> **`GET /api/v1/dashboard/stats`** -> **Try it out** -> **Execute**. Aapko live statistics (`totalApplications: 5`, response rate `80.0%`, status counts) return honge!
+- **Job Applications Search Check**: Section `2. Job Applications Management` -> **`GET /api/v1/applications`** -> **Execute**. Saari job applications paginated JSON format me fetch hongi!
+
+---
+
 ## 📡 REST API Endpoints Summary
 
 ### 1. Authentication (`/api/v1/auth`)
