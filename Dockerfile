@@ -3,23 +3,26 @@
 # ====================================================================
 
 # --------------------------------------------------------------------
-# Stage 1: Build Phase using JDK 17
+# Stage 1: Build Phase using JDK 17 & Maven
 # --------------------------------------------------------------------
 FROM eclipse-temurin:17-jdk-alpine AS builder
 
 WORKDIR /app
 
-# Maven dependencies cache layer
+# Install Maven package manager for reliable builds
+RUN apk add --no-cache maven
+
+# Copy pom.xml and source code
 COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
-COPY mvnw.cmd .
-
-# Source code copy
 COPY src src
+COPY .mvn .mvn
+COPY mvnw* ./
 
-# Build executable JAR without running tests during Docker build
-RUN ./mvnw clean package -DskipTests || mvn clean package -DskipTests
+# Grant executable permission to mvnw
+RUN chmod +x ./mvnw || true
+
+# Build executable JAR without running tests during Docker image creation
+RUN mvn clean package -DskipTests
 
 # --------------------------------------------------------------------
 # Stage 2: Lightweight Runtime Phase
