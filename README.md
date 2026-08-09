@@ -5,9 +5,12 @@
 ![Spring Security](https://img.shields.io/badge/Spring%20Security-JWT-blue?style=for-the-badge&logo=springsecurity)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql)
 ![Docker](https://img.shields.io/badge/Docker-Containers-blue?style=for-the-badge&logo=docker)
-![Swagger](https://img.shields.io/badge/Swagger-OpenAPI%203.0-green?style=for-the-badge&logo=swagger)
+![Render](https://img.shields.io/badge/Render-Live_Demo-blueviolet?style=for-the-badge&logo=render)
 
 A production-ready **Job & Internship Application Tracker Backend Application** built with **Spring Boot 3**, **Spring Security (JWT)**, **Spring Data JPA**, **PostgreSQL**, **H2 In-Memory Database**, **Docker**, **Spring Mail**, and **Swagger UI**.
+
+🌐 **Live Deployed Application URL**: [https://job-and-internship-application-tracker.onrender.com](https://job-and-internship-application-tracker.onrender.com)  
+📑 **Live Interactive Swagger UI**: [https://job-and-internship-application-tracker.onrender.com/swagger-ui.html](https://job-and-internship-application-tracker.onrender.com/swagger-ui.html)
 
 This repository is crafted in a **beginner student-friendly style** with explicit getters, setters, constructors, builders, and detailed **Hinglish comments** throughout the codebase to help students understand, learn, and present Spring Boot backend architecture easily!
 
@@ -202,7 +205,7 @@ Iss project ko **Render.com** par 100% Free deploy karne ke liye simple steps:
 4. **Environment Variables** add karein:
    - `SPRING_PROFILES_ACTIVE`: `dev` (H2 Database ke liye instant deployment without external DB)
    - `APP_JWT_SECRET`: `9a2f8c4e6b1d3a5f7e9c2b4a6d8f1e3c5a7b9d2e4f6a8c1e3b5d7f9a2c4e6b1d`
-5. **Create Web Service** par click karein. Render automatically Dockerfile se build karke application ko live URL (`https://job-tracker-backend.onrender.com`) par start kar dega! 🎉
+5. **Create Web Service** par click karein. Application live URL **[https://job-and-internship-application-tracker.onrender.com](https://job-and-internship-application-tracker.onrender.com)** par start ho jaayegi! 🎉
 
 ---
 
